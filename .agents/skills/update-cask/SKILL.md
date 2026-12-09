@@ -199,7 +199,7 @@ This regenerates `Casks/dotnet-sdk{MAJOR}.rb`. To refresh `README.md` without wa
 - **URL format for .NET 6+**: Use `https://builds.dotnet.microsoft.com/dotnet/Sdk/#{version.csv.first}/dotnet-sdk-#{version.csv.first}-osx-{arch}.pkg`. There is no GUID. Do NOT use the old `download.visualstudio.microsoft.com/download/pr/<guid>/...` format for modern casks.
 - **URL interpolation**: The URL in the cask must contain `#{version.csv.first}` interpolation.
 - **`uninstall pkgutil:`** takes a single string, not an array.
-- **`zap`** must include both `pkgutil:` array and `trash: ["~/.dotnet", "~/.nuget", "/etc/paths.d/dotnet", "/etc/paths.d/dotnet-cli-tools"]`.
+- **`zap`** must include both `pkgutil:` array and `trash:` array (`"/etc/paths.d/dotnet"`, `"/etc/paths.d/dotnet-cli-tools"`, `"~/.dotnet"`, `"~/.nuget"`), one element per line, alphabetized, with `trash:   [` aligned to `pkgutil: [`.
 - **Branch naming convention**: `update-{file_path}-to-{new_version}` (matches what auto_updater uses, so a newer automatic update can find and close the PR as superseded).
 - **Commit message convention**: `[Auto] update {file_path} from {old_version} to {new_version}` — auto_pr_checker.py watches PRs with `[Auto]` in the title and alerts when one is stuck.
 - **Never edit README versions in a cask PR** — `auto_readme_updater.py` owns the README version cells.
