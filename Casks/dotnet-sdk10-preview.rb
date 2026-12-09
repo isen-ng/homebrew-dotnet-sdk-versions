@@ -39,7 +39,12 @@ cask "dotnet-sdk10-preview" do
         "com.microsoft.dotnet.sharedframework.Microsoft.NETCore.App.#{version.csv.second}.component.osx.#{arch}",
         "com.microsoft.dotnet.sharedhost.component.osx.#{arch}",
       ],
-      trash:   ["~/.dotnet", "~/.nuget", "/etc/paths.d/dotnet", "/etc/paths.d/dotnet-cli-tools"]
+      trash:   [
+        "/etc/paths.d/dotnet",
+        "/etc/paths.d/dotnet-cli-tools",
+        "~/.dotnet",
+        "~/.nuget",
+      ]
 
   caveats "Uninstalling the offical dotnet-sdk casks will remove the shared runtime dependencies, " \
           "so you'll need to reinstall the particular version cask you want from this tap again " \
