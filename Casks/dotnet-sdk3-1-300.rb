@@ -23,7 +23,12 @@ cask "dotnet-sdk3-1-300" do
         "com.microsoft.dotnet.sharedframework.Microsoft.NETCore.App.#{version.csv.second}.component.osx.x64",
         "com.microsoft.dotnet.sharedhost.component.osx.x64",
       ],
-      trash:   ["~/.dotnet", "~/.nuget", "/etc/paths.d/dotnet", "/etc/paths.d/dotnet-cli-tools"]
+      trash:   [
+        "/etc/paths.d/dotnet",
+        "/etc/paths.d/dotnet-cli-tools",
+        "~/.dotnet",
+        "~/.nuget",
+      ]
 
   caveats "Uninstalling the offical dotnet-sdk casks will remove the shared runtime dependencies, " \
           "so you'll need to reinstall the particular version cask you want from this tap again " \

@@ -70,7 +70,12 @@ cask "dotnet-sdk10-0-200" do
         "com.microsoft.dotnet.sharedframework.Microsoft.NETCore.App.#{version.csv.second}.component.osx.#{arch}",
         "com.microsoft.dotnet.sharedhost.component.osx.#{arch}",
       ],
-      trash:   ["~/.dotnet", "~/.nuget", "/etc/paths.d/dotnet", "/etc/paths.d/dotnet-cli-tools"]
+      trash:   [
+        "/etc/paths.d/dotnet",
+        "/etc/paths.d/dotnet-cli-tools",
+        "~/.dotnet",
+        "~/.nuget",
+      ]
 
   caveats "Uninstalling the official dotnet-sdk casks will remove the shared runtime dependencies, " \
           "so you'll need to reinstall the particular version cask you want from this tap again " \
@@ -110,7 +115,12 @@ cask "dotnet-sdk5-0-400" do
         "com.microsoft.dotnet.sharedframework.Microsoft.NETCore.App.#{version.csv.second}.component.osx.x64",
         "com.microsoft.dotnet.sharedhost.component.osx.x64",
       ],
-      trash:   ["~/.dotnet", "~/.nuget", "/etc/paths.d/dotnet", "/etc/paths.d/dotnet-cli-tools"]
+      trash:   [
+        "/etc/paths.d/dotnet",
+        "/etc/paths.d/dotnet-cli-tools",
+        "~/.dotnet",
+        "~/.nuget",
+      ]
 
   caveats "If you are installing this x64 binary on an Apple M1 (arm64) machine, the x64 version of `dotnet`" \
           "command will be symlinked as `dotnetx64`\n\n" \
@@ -164,7 +174,12 @@ cask "dotnet-sdk11-preview" do
         "com.microsoft.dotnet.sharedframework.Microsoft.NETCore.App.#{version.csv.second}.component.osx.#{arch}",
         "com.microsoft.dotnet.sharedhost.component.osx.#{arch}",
       ],
-      trash:   ["~/.dotnet", "~/.nuget", "/etc/paths.d/dotnet", "/etc/paths.d/dotnet-cli-tools"]
+      trash:   [
+        "/etc/paths.d/dotnet",
+        "/etc/paths.d/dotnet-cli-tools",
+        "~/.dotnet",
+        "~/.nuget",
+      ]
 
   caveats "Uninstalling the official dotnet-sdk casks will remove the shared runtime dependencies, " \
           "so you'll need to reinstall the particular version cask you want from this tap again " \
@@ -191,8 +206,8 @@ Use the naming convention `dotnet-sdk{MAJOR}-{MINOR}-{FEATURE_HUNDREDS}`:
 ### 3. Determine the `depends_on macos:` value
 
 Copy from an adjacent existing cask for the same .NET generation:
-- .NET 8: `:big_sur`
-- .NET 9, 10, 11+: `:monterey`
+- .NET 6, 7, 8: `depends_on :macos` (their minimum, Big Sur, is Homebrew's oldest supported macOS, so `brew style` rejects `macos: :big_sur` as redundant)
+- .NET 9, 10, 11+: `depends_on macos: :monterey`
 
 ### 4. Create the stub file
 
