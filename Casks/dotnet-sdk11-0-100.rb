@@ -1,10 +1,10 @@
 cask "dotnet-sdk11-0-100" do
   arch arm: "arm64", intel: "x64"
 
-  version "11.0.100,11.0.0"
+  version "11.0.101,11.0.1"
 
-  sha256_x64 = "7e8c004395d7e7944aeaf22527ddfad37692e801a694d94dda3932bf321be488"
-  sha256_arm64 = "96b96a7d7ec00b2397d575ffa7acfe685d7261fe2a2719d80131e5f8003deaf9"
+  sha256_x64 = "a4a4e5e95ddeb73ceaa1d72d344e8fa869879c1aff1f010afeacce7afb9015c8"
+  sha256_arm64 = "62fb0bbd124526b0cf0310ca91cf0a6654ad7bc35e21a7a94060e28a12b56ca7"
   url_x64 = "https://builds.dotnet.microsoft.com/dotnet/Sdk/#{version.csv.first}/dotnet-sdk-#{version.csv.first}-osx-x64.pkg"
   url_arm64 = "https://builds.dotnet.microsoft.com/dotnet/Sdk/#{version.csv.first}/dotnet-sdk-#{version.csv.first}-osx-arm64.pkg"
   on_arm do
