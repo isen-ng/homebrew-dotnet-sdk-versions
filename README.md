@@ -23,8 +23,8 @@ dotnet --list-sdks
 
 | Version       | .NET SDK |
 | ------------- | -------- |
-| `dotnet-sdk11`| 11.0.100 |
-| `dotnet-sdk10`| 10.0.404 |
+| `dotnet-sdk11`| 11.0.101 |
+| `dotnet-sdk10`| 10.0.405 |
 | `dotnet-sdk9` | 9.0.321  |
 | `dotnet-sdk8` | 8.0.428  |
 | `dotnet-sdk7` | 7.0.410  |
